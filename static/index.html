@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CodeGuardian — Three specialists. One verdict.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <div class="scanline" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand">
+        <span class="brand-mark">&gt;_</span>
+        <span class="brand-name">CodeGuardian</span>
+      </div>
+      <h1 class="hero-title">Three specialists.<br><span class="accent-text">One verdict.</span></h1>
+      <p class="hero-sub">
+        Paste a snippet. A security engineer, a performance engineer, and a
+        maintainability reviewer inspect it at the same time, grounded against
+        a vulnerability knowledge base — then one synthesized report comes back.
+      </p>
+
+      <div class="agent-strip">
+        <div class="agent-badge sec">
+          <span class="agent-icon">&#128737;</span>
+          <span class="agent-name">Security</span>
+          <span class="agent-desc">injection, secrets, auth, crypto</span>
+        </div>
+        <div class="agent-badge perf">
+          <span class="agent-icon">&#9889;</span>
+          <span class="agent-name">Performance</span>
+          <span class="agent-desc">N+1s, leaks, blocking calls</span>
+        </div>
+        <div class="agent-badge best">
+          <span class="agent-icon">&#128221;</span>
+          <span class="agent-name">Best Practices</span>
+          <span class="agent-desc">naming, structure, error handling</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="input-panel">
+      <div class="panel-head">
+        <label for="code">Paste a code snippet</label>
+        <span id="line-count">0 lines</span>
+      </div>
+      <textarea id="code" spellcheck="false" placeholder="def get_user(id):
+    query = &quot;SELECT * FROM users WHERE id = &quot; + id
+    return db.execute(query)"></textarea>
+
+      <div class="examples-row">
+        <span class="examples-label">Try one:</span>
+        <button class="example-chip" data-example="sql">SQL injection</button>
+        <button class="example-chip" data-example="n1">N+1 query</button>
+        <button class="example-chip" data-example="crypto">Weak crypto</button>
+      </div>
+
+      <div class="input-row">
+        <span id="status-text"></span>
+        <button id="analyze-btn">
+          <span class="btn-label">Analyze</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="results-panel" id="results-panel">
+      <div class="empty-state">
+        <div class="empty-icon">&#128269;</div>
+        <p>Your prioritized audit will show up here — severity-tagged findings
+        with a concrete fix for each one.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Qdrant-grounded retrieval &middot; Gemini specialist agents run in parallel &middot; synthesized into one report
+  </footer>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="/static/script.js"></script>
+</body>
+</html>
